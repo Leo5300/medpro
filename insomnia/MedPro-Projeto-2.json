@@ -1,0 +1,833 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-08T22:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10",
+  "resources": [
+    {
+      "_id": "wrk_medpro",
+      "_type": "workspace",
+      "parentId": null,
+      "name": "MedPro - Projeto 2",
+      "description": "API REST MedPro",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_medpro",
+      "name": "Base Environment",
+      "data": {},
+      "dataPropertyOrder": null,
+      "isPrivate": false
+    },
+    {
+      "_id": "env_local",
+      "_type": "environment",
+      "parentId": "env_base",
+      "name": "Local",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "token": "cole-aqui-o-token-do-login"
+      },
+      "isPrivate": false,
+      "color": "#2e7d32"
+    },
+    {
+      "_id": "env_render",
+      "_type": "environment",
+      "parentId": "env_base",
+      "name": "Render",
+      "data": {
+        "base_url": "https://<preencher>.onrender.com",
+        "token": "cole-aqui-o-token-do-login"
+      },
+      "isPrivate": false,
+      "color": "#6a1b9a"
+    },
+    {
+      "_id": "fld_0",
+      "_type": "request_group",
+      "parentId": "wrk_medpro",
+      "name": "Autenticação",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_1",
+      "_type": "request_group",
+      "parentId": "wrk_medpro",
+      "name": "Médicos",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_2",
+      "_type": "request_group",
+      "parentId": "wrk_medpro",
+      "name": "Pacientes",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "fld_3",
+      "_type": "request_group",
+      "parentId": "wrk_medpro",
+      "name": "Consultas",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_001",
+      "_type": "request",
+      "parentId": "fld_0",
+      "name": "T1 - GET /medicos sem token (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 1,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_002",
+      "_type": "request",
+      "parentId": "fld_0",
+      "name": "T2 - Login senha errada (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "metaSortKey": 2,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"leonardo.malheiros@medpro.com\",\n  \"senha\": \"senhaerrada\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_003",
+      "_type": "request",
+      "parentId": "fld_0",
+      "name": "T3 - Login usuário inexistente (401)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "metaSortKey": 3,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"leonardo.inexistente@medpro.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_004",
+      "_type": "request",
+      "parentId": "fld_0",
+      "name": "T4 - Login correto (200 + token)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/login",
+      "metaSortKey": 4,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"leonardo.malheiros@medpro.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "authentication": {}
+    },
+    {
+      "_id": "req_005",
+      "_type": "request",
+      "parentId": "fld_0",
+      "name": "T6 - Token adulterado (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 5,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}x",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_006",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T5/T10 - Listar médicos",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 6,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_007",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T10 - Listar médicos (?size=1&page=1)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos?size=1&page=1",
+      "metaSortKey": 7,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_008",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T7 - Cadastrar Ana Souza (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 8,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Ana Souza\",\n  \"email\": \"ana.souza@medpro.com\",\n  \"telefone\": \"16999990001\",\n  \"crm\": \"123456\",\n  \"especialidade\": \"CARDIOLOGIA\",\n  \"endereco\": {\n    \"logradouro\": \"Rua Episcopal\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"13560000\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\",\n    \"numero\": \"100\",\n    \"complemento\": \"sala 2\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_009",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T8 - Cadastrar Bruno Lima sem número/complemento (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 9,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Bruno Lima\",\n  \"email\": \"bruno.lima@medpro.com\",\n  \"telefone\": \"16999990002\",\n  \"crm\": \"654321\",\n  \"especialidade\": \"ORTOPEDIA\",\n  \"endereco\": {\n    \"logradouro\": \"Rua XV de Novembro\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"13560001\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_010",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T9 - Detalhar médico 1",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos/1",
+      "metaSortKey": 10,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_011",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T11 - Atualizar telefone",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 11,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": 1,\n  \"telefone\": \"16988887777\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_012",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T12 - Excluir médico 1 (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/medicos/1",
+      "metaSortKey": 12,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_013",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T13 - Médico inexistente (404)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/medicos/9999",
+      "metaSortKey": 13,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_014",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "T14 - Cadastro inválido (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 14,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"\",\n  \"email\": \"email-invalido\",\n  \"telefone\": \"169\",\n  \"crm\": \"12\",\n  \"especialidade\": \"CARDIOLOGIA\",\n  \"endereco\": {\n    \"logradouro\": \"Rua A\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"123\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_015",
+      "_type": "request",
+      "parentId": "fld_1",
+      "name": "Cadastrar Leonardo Malheiros (DERMATOLOGIA)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/medicos",
+      "metaSortKey": 15,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Leonardo Malheiros\",\n  \"email\": \"leonardo.malheiros.medico@medpro.com\",\n  \"telefone\": \"16999990003\",\n  \"crm\": \"112233\",\n  \"especialidade\": \"DERMATOLOGIA\",\n  \"endereco\": {\n    \"logradouro\": \"Rua XV de Novembro\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"13560001\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_016",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "T15 - Cadastrar Carla Mendes (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "metaSortKey": 16,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carla Mendes\",\n  \"email\": \"carla.mendes@email.com\",\n  \"telefone\": \"16999998888\",\n  \"cpf\": \"12345678901\",\n  \"endereco\": {\n    \"logradouro\": \"Rua Episcopal\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"13560000\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\",\n    \"numero\": \"100\",\n    \"complemento\": \"sala 2\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_017",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Cadastrar Leonardo Marchi (paciente)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/pacientes",
+      "metaSortKey": 17,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Leonardo Marchi\",\n  \"email\": \"leonardo.marchi@email.com\",\n  \"telefone\": \"16999997777\",\n  \"cpf\": \"98765432100\",\n  \"endereco\": {\n    \"logradouro\": \"Rua XV de Novembro\",\n    \"bairro\": \"Centro\",\n    \"cep\": \"13560001\",\n    \"cidade\": \"Sao Carlos\",\n    \"uf\": \"SP\"\n  }\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_018",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "T16 - Listar pacientes sem token (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes",
+      "metaSortKey": 18,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {}
+    },
+    {
+      "_id": "req_019",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "T16 - Listar pacientes",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes",
+      "metaSortKey": 19,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_020",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Detalhar paciente 1",
+      "method": "GET",
+      "url": "{{ _.base_url }}/pacientes/1",
+      "metaSortKey": 20,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_021",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Atualizar paciente",
+      "method": "PUT",
+      "url": "{{ _.base_url }}/pacientes",
+      "metaSortKey": 21,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"id\": 1,\n  \"telefone\": \"16977776666\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_022",
+      "_type": "request",
+      "parentId": "fld_2",
+      "name": "Excluir paciente 2 (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/pacientes/2",
+      "metaSortKey": 22,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_023",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Agendar com médico (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 23,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1,\n  \"idMedico\": 2,\n  \"data\": \"2027-03-01T10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_024",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Agendar sem médico - sorteio (201)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 24,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1,\n  \"data\": \"2027-03-02T10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_025",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Listar consultas",
+      "method": "GET",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 25,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_026",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Listar consultas (mais recentes primeiro)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/consultas?sort=data,desc&size=5&page=0",
+      "metaSortKey": 26,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_027",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Detalhar consulta 1",
+      "method": "GET",
+      "url": "{{ _.base_url }}/consultas/1",
+      "metaSortKey": 27,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_028",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Cancelar consulta (204)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 28,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idConsulta\": 1,\n  \"motivo\": \"PACIENTE_DESISTIU\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_029",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - domingo (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 29,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1,\n  \"idMedico\": 2,\n  \"data\": \"2027-02-28T10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_030",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - fora do horário 19:00 (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 30,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1,\n  \"idMedico\": 2,\n  \"data\": \"2027-03-03T19:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_031",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - data no passado (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 31,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1,\n  \"idMedico\": 2,\n  \"data\": \"2020-01-06T10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_032",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - paciente inexistente (404)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 32,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 9999,\n  \"data\": \"2027-03-04T10:00\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_033",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - campo data ausente (400)",
+      "method": "POST",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 33,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idPaciente\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_034",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - cancelar sem motivo (400)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 34,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idConsulta\": 1\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_035",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - motivo inválido (400)",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 35,
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "parameters": [],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"idConsulta\": 1,\n  \"motivo\": \"xyz\"\n}"
+      },
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}",
+        "prefix": "Bearer"
+      }
+    },
+    {
+      "_id": "req_036",
+      "_type": "request",
+      "parentId": "fld_3",
+      "name": "Erro - consultas sem token (401)",
+      "method": "GET",
+      "url": "{{ _.base_url }}/consultas",
+      "metaSortKey": 36,
+      "headers": [],
+      "parameters": [],
+      "body": {},
+      "authentication": {}
+    }
+  ]
+}
