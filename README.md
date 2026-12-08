@@ -7,7 +7,7 @@ Autor: **Leonardo Marchi Malheiros**.
 
 ## API publicada
 
-- URL base: `https://<preencher>.onrender.com`
+- URL base: `https://medpro-ch06.onrender.com`
 - Usuário de teste (gravado na migration `V6__insert-usuario.sql`):
   - login: `leonardo.malheiros@medpro.com`
   - senha: `123456`

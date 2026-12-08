@@ -39,7 +39,7 @@
       "parentId": "env_base",
       "name": "Render",
       "data": {
-        "base_url": "https://<preencher>.onrender.com",
+        "base_url": "https://medpro-ch06.onrender.com",
         "token": "cole-aqui-o-token-do-login"
       },
       "isPrivate": false,
